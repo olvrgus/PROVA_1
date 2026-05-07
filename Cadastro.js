@@ -1,102 +1,87 @@
 import { Text, View, Button, TextInput } from 'react-native';
-import { useState } from 'react'
+import { useState } from 'react';
 import styles from './homeStyles';
 
-export default function Cadastro({ navigation, setUsuario }) {
-  const [mensagem, setMensagem] = useState('');
-  const [nome, setNome] = useState('');
+export default function Cadastro() {
+
+  const [nomeAnimal, setNomeAnimal] = useState('');
+  const [especie, setEspecie] = useState('');
   const [idade, setIdade] = useState('');
-  const [email, setEmail] = useState('');
-  const [telefone, setTelefone] = useState('');
-  const [senha, setSenha] = useState('');
+  const [sexo, setSexo] = useState('');
+  const [mensagem, setMensagem] = useState('');
 
   function validar() {
-    if (nome === '') {
-      return <Text>("fasfasfasf")</Text>;
+
+    if (nomeAnimal === '') {
+      alert('Digite o nome do animal!');
       return;
     }
 
-    if (!email.includes("@")) {
-      alert("Email inválido!");
+    if (especie === '') {
+      alert('Digite a espécie!');
       return;
     }
 
-    if (telefone.length > 8) {
-      alert("Telefone deve ter no maximo 8 caracteres!");
+    if (idade === '') {
+      alert('Digite a idade!');
       return;
     }
 
-    if (senha.length < 4) {
-      alert("A senha deve ter pelo menos 4 dígitos!");
+    if (sexo === '') {
+      alert('Digite se é macho ou fêmea!');
       return;
     }
 
-    setUsuario({
-    nome,
-    idade,
-    email,
-    telefone,
-    senha
-  });
-
-  alert("Usuário cadastrado com sucesso!");
-
-  // voltar para login
-  navigation.navigate('Login');
-
-    // Se tudo estiver correto
-    setMensagem(`Bem-vindo, ${nome}!`);
+    setMensagem(
+      `Animal cadastrado:\n
+Nome: ${nomeAnimal}
+Espécie: ${especie}
+Idade: ${idade}
+Sexo: ${sexo}`
+    );
   }
 
   return (
     <View style={styles.container}>
-      <Text>Bem-Vindo!</Text>
-      <Text>{"\n"}{"\n"}{"\n"}</Text>
+
+      <Text>Cadastro de Animal</Text>
 
       <TextInput
-        placeholder="Digite seu nome"
-        value={nome}
-        onChangeText={setNome}
-         style={{borderWidth: 1, padding: 10, margin: 10}}
+        placeholder="Nome do animal"
+        value={nomeAnimal}
+        onChangeText={setNomeAnimal}
+        style={{ borderWidth: 1, padding: 10, margin: 10 }}
       />
 
       <TextInput
-        placeholder="Digite sua idade"
+        placeholder="Espécie"
+        value={especie}
+        onChangeText={setEspecie}
+        style={{ borderWidth: 1, padding: 10, margin: 10 }}
+      />
+
+      <TextInput
+        placeholder="Idade"
         value={idade}
         onChangeText={setIdade}
-         style={{borderWidth: 1, padding: 10, margin: 10}}
-      />
-
-      <TextInput
-        placeholder="Digite seu email"
-        value={email}
-        onChangeText={setEmail}
-         style={{borderWidth: 1, padding: 10, margin: 10}}
-      />
-
-      <TextInput
-        placeholder="Digite seu telefone"
-        value={telefone}
-        onChangeText={setTelefone}
         keyboardType="numeric"
-        style={{borderWidth: 1, padding: 10, margin: 10}}
+        style={{ borderWidth: 1, padding: 10, margin: 10 }}
       />
 
       <TextInput
-        placeholder="Digite sua senha"
-        value={senha}
-        onChangeText={setSenha}
-        secureTextEntry={true} // DESAFIO resolvido (oculta a senha)
+        placeholder="Macho ou Fêmea"
+        value={sexo}
+        onChangeText={setSexo}
+        style={{ borderWidth: 1, padding: 10, margin: 10 }}
       />
 
-      <Button 
-        title='Enviar' 
+      <Button
+        title="Enviar"
         onPress={validar}
       />
 
       <Text>{"\n" + mensagem}</Text>
+
     </View>
-
-
   );
 }
